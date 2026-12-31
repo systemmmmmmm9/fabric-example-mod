@@ -24,4 +24,7 @@ public class ExampleModClient implements ClientModInitializer {
     private static void panel(GuiGraphics g, Minecraft mc, String text, int y) {
         int w = mc.font.width(text) + 14;
         g.fill(5, y, 5 + w, y + 16, 0xC0101018);
-        g.fillGradient(5, y, 7, y + 16, 0xF
+        g.fillGradient(5, y, 7, y + 16, 0xFF7F5CFF, 0xFF35D0FF);
+        g.drawString(mc.font, text, 13, y + 4, 0xFFFFFFFF);
+    }
+}
