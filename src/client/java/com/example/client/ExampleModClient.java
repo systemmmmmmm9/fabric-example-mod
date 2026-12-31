@@ -12,6 +12,9 @@ import net.minecraft.resources.Identifier;
 public class ExampleModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        Binds.init();
+        Config.init();
+
         KeyMapping menuKey = KeyBindingHelper.registerKeyBinding(
             new KeyMapping("key.modid.menu", 344, KeyMapping.Category.MISC));
 
