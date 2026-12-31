@@ -1,8 +1,10 @@
+
 package com.example.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -45,6 +47,8 @@ public class ClickGui extends Screen {
         }
 
         states.put("Fullbright", bright);
+        states.put("Auto Walk", sprint);
+        states.put("HUD", title);
     }
 
     private int panelWidth() {
@@ -91,7 +95,8 @@ public class ClickGui extends Screen {
                 int y = top + 38 + j * 25;
                 String name = modules[j];
 
-                boolean enabled = states.getOrDefault(name, false);
+                boolean enabled =
+                    states.getOrDefault(name, false);
 
                 int color = enabled
                     ? 0xFFB99AFF
@@ -100,13 +105,16 @@ public class ClickGui extends Screen {
                 if (mouseX >= x && mouseX <= x + w
                         && mouseY >= y - 5
                         && mouseY <= y + 15) {
-                    g.fill(x + 5, y - 6, x + w - 5,
-                           y + 15, 0x553F4960);
+                    g.fill(
+                        x + 5, y - 6, x + w - 5,
+                        y + 15, 0x553F4960
+                    );
                 }
 
                 g.drawString(font, name, x + 10, y, color);
 
                 String mark = enabled ? "ON" : "OFF";
+
                 int markColor = enabled
                     ? 0xFFB99AFF
                     : 0xFF777F90;
@@ -123,15 +131,22 @@ public class ClickGui extends Screen {
             font, "ShipuchkaClient | Fabric 1.21.11",
             width / 2, height - 20, 0xFF999EAE
         );
+
+        super.render(g, mouseX, mouseY, delta);
     }
 
     @Override
     public boolean mouseClicked(
-            double mouseX, double mouseY, int button) {
+            MouseButtonEvent event,
+            boolean doubleClick) {
 
-        if (button != 0) return super.mouseClicked(
-            mouseX, mouseY, button
-        );
+        double mouseX = event.x();
+        double mouseY = event.y();
+        int button = event.button();
+
+        if (button != 0) {
+            return super.mouseClicked(event, doubleClick);
+        }
 
         int top = 48;
 
@@ -157,12 +172,20 @@ public class ClickGui extends Screen {
                         bright = value;
                     }
 
+                    if (name.equals("Auto Walk")) {
+                        sprint = value;
+                    }
+
+                    if (name.equals("HUD")) {
+                        title = value;
+                    }
+
                     return true;
                 }
             }
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     public static void tick(Minecraft mc) {
@@ -170,8 +193,8 @@ public class ClickGui extends Screen {
 
         if (bright) {
             mc.player.addEffect(new MobEffectInstance(
-                MobEffects.NIGHT_VISION, 400, 0,
-                false, false
+                MobEffects.NIGHT_VISION,
+                400, 0, false, false
             ));
         } else {
             mc.player.removeEffect(MobEffects.NIGHT_VISION);
@@ -179,6 +202,8 @@ public class ClickGui extends Screen {
 
         if (sprint) {
             mc.options.keySprint.setDown(true);
+        } else {
+            mc.options.keySprint.setDown(false);
         }
     }
 
