@@ -17,6 +17,7 @@ public class ExampleModClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (menuKey.consumeClick()) client.setScreen(new ClickGui());
+            ClickGui.tick(client);
         });
 
         HudElementRegistry.addLast(
